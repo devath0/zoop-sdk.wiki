@@ -1,0 +1,1 @@
+carinhosamente desenvolvido por italodeveloper e contribuidores.
