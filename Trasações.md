@@ -22,3 +22,13 @@ try {
     echo $e->getMessage() . PHP_EOL;
 }
 ```
+# Obtendo dados de uma transação
+esse método retorna os dados detalhados de uma transação.
+``` php
+try {
+    $transactions = $client->getTransaction('454543534543');
+    print_r($transactions);
+} catch(\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
+```
