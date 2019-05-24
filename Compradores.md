@@ -45,7 +45,7 @@ try {
 ``` php
 try {
   $response = $client->deleteBuyer('5345634635');
-  print_r($response );
+  print_r($response);
 } catch(\Exception $e){
     echo $e->getMessage() . PHP_EOL;
 }
