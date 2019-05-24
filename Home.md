@@ -1,7 +1,16 @@
 # Zoop SDK
-### Utilizando Guzzle ou Zend Http
-Para utilizar o Zend Http em projetos de nivel comercial clone a Branch "Zend", todo o processo é feito igual e a classe
-ZendAdapter do Core traduz o Guzzle para o Zend Http.
+### Definindo seu cliente de Requisição (Guzzle ou Zend Http)
+Para utilizar o Zend Http em projetos de nível comercial passe a flag Zend logo após as configurações
+do vendedor.
+
+para entender como a abstração do Guzzle ou Zend Http funcionam nessa aplicação, acesse meu segundo projeto:
+[https://packagist.org/packages/italodeveloper/guzzle-zend](https://packagist.org/packages/italodeveloper/guzzle-zend)
+
+```php
+$client = new ZoopClient(
+    Config::configure($token, $marketplace, $vendedor, 'ZEND')
+);
+```
 ### Instanciando o cliente para utilização.
 ``` php
 <?php
