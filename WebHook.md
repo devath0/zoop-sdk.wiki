@@ -1,6 +1,4 @@
 ## WebHook Zoop
-### Entendendo os conceitos do WebHook
-
 ### Instanciando seu cliente
 ```php
 <?php
@@ -16,6 +14,16 @@ $vendedor = '38e0c71e9c7c465080bxxxxxxxxx'; /** ID do vendedor do marketplace */
 $client = new ZoopClient(
     Config::configure($token, $marketplace, $vendedor)
 );
+```
+### Criando o Webhook (POST)
+Retorna o status, se o webhook foi criado com sucesso.
+```php
+try {
+    $webhook = $client->createWebHook('https://webhook.seusite.com.br', 'WebHook da SDK');
+    print_r($webhook);
+} catch (\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}   
 ```
 ### Escutando as chamadas da Zoop (POST)
 precisamos entender como iremos utilizar o webhook da zoop no nosso projeto, após criarmos alguma transação como por exemplo com cartão de crédito, essa ação cria um Evento dentro da Zoop, esse evento envia para uma URL sua, como por exemplo:
@@ -36,3 +44,24 @@ try {
     echo $e->getMessage() . PHP_EOL;
 }
 ```
+### Listando todos WebHooks
+Retorna uma lista com todos os webhooks criados dentro do marketplace.
+```php
+try {
+    $webhooks = $client->getAllWebHooks();
+    print_r($webhooks);
+} catch (\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
+```
+
+### Deletando WebHook
+Deleta o webhook com id passado por parametro e retorna o
+status, se o mesmo foi deletado ou não.
+```php
+try {
+    $webhook = $client->deleteWebHook('45345345');
+    print_r($webhook);
+} catch (\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
