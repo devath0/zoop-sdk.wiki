@@ -1,7 +1,7 @@
-# WebHook Zoop
-## Entendendo os conceitos do WebHook
+## WebHook Zoop
+### Entendendo os conceitos do WebHook
 
-## Instanciando seu cliente
+### Instanciando seu cliente
 ```php
 <?php
 use Zoop\Core\Config;
@@ -17,7 +17,7 @@ $client = new ZoopClient(
     Config::configure($token, $marketplace, $vendedor)
 );
 ```
-## Escutando as chamadas da Zoop (POST)
+### Escutando as chamadas da Zoop (POST)
 precisamos entender como iremos utilizar o webhook da zoop no nosso projeto, após criarmos alguma transação como por exemplo com cartão de crédito, essa ação cria um Evento dentro da Zoop, esse evento envia para uma URL sua, como por exemplo:
 [https://webhook.seusite.com.br](https://webhook.seusite.com.br)
 a SDK ajuda você a pegar os dados enviador para seu webhook.
