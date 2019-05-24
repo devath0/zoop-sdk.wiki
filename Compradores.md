@@ -1,23 +1,7 @@
 # Compradores
-Essa abstração é a nivel do marketplace não do subvendedor do mesmo.
+Essa abstração é a nível do marketplace não do subvendedor do mesmo.
 
-## Instanciando o Cliente
-```php
-<?php
-use Zoop\Core\Config;
-use Zoop\ZoopClient;
-
-require __DIR__ . '/../vendor/autoload.php';
-
-$token = 'zpk_test_Xxxxxx'; /** Token gerado ADM Mkt Zoop */
-$marketplace = 'd0024d3f01ea4xxxxxxxxxx'; /* ID do Marketplace **/
-$vendedor = '38e0c71e9c7c465080bxxxxxxxxx'; /** ID do vendedor do marketplace */
-
-$client = new ZoopClient(
-    Config::configure($token, $marketplace, $vendedor)
-);
-```
-Criando o comprador dentro do marketplace configurado.
+## Criando o comprador dentro do marketplace configurado.
 ``` php
 try {
     $comprador = $client->createBuyer([
@@ -35,6 +19,33 @@ try {
         ],
     ]);
     print_r($comprador);
+} catch(\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
+```
+## Listando todos os compradores do Markeplace
+``` php
+try {
+  $compradores = $client->getAllBuyers();
+  print_r($compradores);
+} catch(\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
+```
+## Recuperando detalhes do comprador
+``` php
+try {
+  $comprador = $client->getBuyer('5345634635');
+  print_r($comprador);
+} catch(\Exception $e){
+    echo $e->getMessage() . PHP_EOL;
+}
+```
+## Deletando comprador do Marketplace
+``` php
+try {
+  $response = $client->deleteBuyer('5345634635');
+  print_r($response );
 } catch(\Exception $e){
     echo $e->getMessage() . PHP_EOL;
 }
